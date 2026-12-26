@@ -15,15 +15,17 @@
       const yearGroup = element.closest('.year');
       const stamp = yearGroup ? yearGroup.querySelector('h3').textContent :
         element.querySelector('time').dateTime.slice(0, 4);
-      const url = element.querySelector('.paper-title').href;
-      const text = normalized([element.innerText, url, stamp].join(' '));
+      const urls = Array.from(element.querySelectorAll('a[href]'), link => link.href);
+      const text = normalized([element.innerText, ...urls, stamp].join(' '));
       return { element, stamp, text };
     });
     return { link, section, entries, groups: section.querySelectorAll('.year') };
   });
   let active;
   function filter() {
-    const terms = normalized(query.value).split(/\s+/);
+    // Treat versioned arXiv IDs and PDF links like their abstract pages.
+    const input = query.value.trim().replace(/^(?:https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/|arxiv:\s*)?((?:[a-z-]+\/\d{7}|\d{4}\.\d{4,5}))(?:v\d+)?(?:\.pdf)?(?:[?#].*)?$/i, '$1');
+    const terms = normalized(input).split(/\s+/);
     let count = 0;
     for (const { element, stamp, text } of active.entries) {
       const show = (!year.value || stamp === year.value) && terms.every(term => text.includes(term));
@@ -43,8 +45,8 @@
       if (view === active) view.link.setAttribute('aria-current', 'true');
       else view.link.removeAttribute('aria-current');
     }
-    const searchLabel = active.section.id === 'preprints' ? 'Title, author or arXiv ID' : 'Title, author, journal or DOI';
-    query.placeholder = searchLabel;
+    const searchLabel = active.section.id === 'preprints' ? 'Title, author or arXiv ID' : 'Title, author, journal, DOI or arXiv ID';
+    query.placeholder = active.section.id === 'articles' ? 'Title, author, DOI or arXiv ID' : searchLabel;
     query.setAttribute('aria-label', searchLabel);
     const years = new Set(active.entries.map(entry => entry.stamp));
     year.replaceChildren(new Option('All years', ''), ...Array.from(years, y => new Option(y, y)));

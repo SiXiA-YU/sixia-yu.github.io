@@ -76,6 +76,7 @@ section, .intro { padding: 44px 0; border-bottom: 1px solid var(--line); }
 .paper-title:hover { text-decoration: underline; }
 .citation { color: var(--muted); font-size: 15px; margin-top: 5px; }
 .citation span { display: block; }
+.citation .eprint { display: inline-block; max-width: 100%; }
 .intro p, section > p { margin-top: 16px; max-width: 73ch; }
 .inner { max-width: 880px; }
 .inner section { padding: 32px 0; }
