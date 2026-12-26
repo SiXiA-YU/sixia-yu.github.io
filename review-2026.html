@@ -6,8 +6,7 @@
   <meta name="description" content="Sixia Yu’s 2026 research review covers Bell correlations, the Holevo bound, quantum measurements, quantum networks and the Yu–Lai–Oh conjecture.">
   <title>2026 in review | Sixia Yu</title>
   <link rel="stylesheet" href="site.css?v=arxiv2">
-  <link rel="stylesheet" href="review.css">
-  <script defer src="bell.js"></script>
+  <link rel="stylesheet" href="review.css?v=2">
   <script src="theme.js"></script>
 </head>
 <body>
@@ -53,67 +52,6 @@
         <p>Imagine two distant observers. Each chooses one of two measurements and records a yes or a no. After many trials, they compare notes. Could a quantum state have produced the pattern they see?</p>
         <p>In an <a href="https://arxiv.org/abs/2610.34364">October preprint</a>, Liang-Liang Sun, Jie Wang and I gave an exact test for this minimal Bell experiment. A pattern is quantum precisely when it can be written as a mixture of a classical correlation and a single extreme quantum correlation. An extreme correlation cannot itself be split into a mixture of distinct quantum correlations.</p>
         <p>My December preprint, <a href="https://arxiv.org/abs/2612.03447"><i>Caging Quantum Nonlocality with Local Uncertainty</i></a>, asks why the boundary has that particular shape. I model each observer’s system as a Heisenberg bit governed by a local uncertainty rule. Through steering, the choice of measurement on one side can prepare different ensembles on the other. No-signaling requires that the average statistics there stay the same. Together these conditions recover the full quantum set for this experiment.</p>
-        <figure id="bell-slice" aria-labelledby="fig-heading">
-          <figcaption>
-            <h3 id="fig-heading">A slice through the Bell correlations</h3>
-            <p>Along the diagonal, correlations grow stronger. The orange point marks the selected value. The diamond, disk and square show the limits imposed by locality, quantum theory and no-signaling.</p>
-          </figcaption>
-          <div class="diagram">
-            <svg class="slice" viewBox="0 0 412 288" role="img" aria-labelledby="slice-title slice-description">
-            <title id="slice-title">A two-dimensional slice of Bell correlations</title>
-            <desc id="slice-description">A local diamond inside a quantum disk inside the no-signaling square. The diagonal reaches the quantum boundary at a CHSH value of two times the square root of two.</desc>
-            <rect x="24" y="24" width="240" height="240" class="ns-area"/>
-            <circle cx="144" cy="144" r="120" class="q-area"/>
-            <path d="M24 144 144 24 264 144 144 264Z" class="l-area"/>
-            <g class="axes" fill="none">
-              <path d="M14 144H274 M144 14V274"/>
-              <path d="M84 140v8 M204 140v8 M140 84h8 M140 204h8"/>
-            </g>
-            <g class="variables" text-anchor="middle">
-              <text x="282" y="149">x</text>
-              <text x="131" y="15">y</text>
-            </g>
-            <g class="leaders">
-              <path d="M254 45h33 M245 112h42 M181 198h106"/>
-              <circle cx="254" cy="45" r="2.4"/><circle cx="245" cy="112" r="2.4"/><circle cx="181" cy="198" r="2.4"/>
-            </g>
-            <g class="region-label">
-              <text x="295" y="50">No-signaling</text>
-              <text x="295" y="117">Quantum</text>
-              <text x="295" y="203">Local</text>
-            </g>
-            <path class="diagonal" d="M144 144 264 24"/>
-            <path class="trace" d="M144 144 228.853 59.147"/>
-            <g class="markers">
-              <circle cx="144" cy="144" r="3.5"/><circle cx="204" cy="84" r="4"/>
-              <circle cx="228.853" cy="59.147" r="4"/><circle cx="264" cy="24" r="4"/>
-            </g>
-            <circle class="cursor" cx="228.853" cy="59.147" r="7.5"/>
-          </svg>
-            <div class="plot-controls">
-              <div class="readout">
-                <span>CHSH value</span>
-                <output id="score" for="strength">2√2 ≈ 2.828</output>
-              </div>
-              <p id="interpretation" aria-live="polite">This is the largest CHSH value quantum theory allows.</p>
-              <div class="interactive" hidden>
-                <label for="strength">Move along the diagonal</label>
-                <input id="strength" type="range" min="0" max="4000" value="2828" step="1" aria-describedby="interpretation">
-                <div class="presets">
-                  <button type="button" data-score="2000">Local limit</button>
-                  <button type="button" data-score="2828">Quantum limit</button>
-                  <button type="button" data-score="4000">PR box</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <details>
-            <summary>How to read the diagram</summary>
-            <p>Label each outcome +1 or −1. Let <i>E</i><sub>ij</sub> be the average product of the outcomes for settings <i>i</i> and <i>j</i>. Here each local outcome is equally likely and the four correlators obey <i>E</i><sub>00</sub> = <i>E</i><sub>01</sub> = <i>x</i> and <i>E</i><sub>10</sub> = −<i>E</i><sub>11</sub> = <i>y</i>.</p>
-            <p>On this slice, local models satisfy |<i>x</i>| + |<i>y</i>| ≤ 1. Quantum theory allows <i>x</i>² + <i>y</i>² ≤ 1. No-signaling alone allows each coordinate to range from −1 to 1. These shapes describe only the slice. The two preprints also cover biased outcomes.</p>
-            <p>The Clauser–Horne–Shimony–Holt (CHSH) expression is <i>E</i><sub>00</sub> + <i>E</i><sub>01</sub> + <i>E</i><sub>10</sub> − <i>E</i><sub>11</sub>. Along the highlighted diagonal, <i>x</i> = <i>y</i>, so it equals 4<i>x</i>. The local limit is 2 and the quantum limit is 2√2. The Popescu–Rohrlich (PR) box reaches 4.</p>
-          </details>
-        </figure>
         <p>What changes if we know the devices are qubits and they share no public randomness? In <a href="https://doi.org/10.1103/85vr-bgys"><i>Physical Review Letters</i></a>, we used uncertainty relations to test whether the observed statistics fit this model. The extra information about the devices lets us certify entanglement even in some data that satisfy every Bell inequality.</p>
       </section>
       <section id="precision">
