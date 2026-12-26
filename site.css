@@ -172,3 +172,11 @@ footer { padding: 28px 0; color: var(--muted); font-size: 14px; }
 @media (max-width: 370px) {
   .archive .links { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; }
 }
+
+.pp-intro {
+  margin: 12px 0 0;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--muted);
+}

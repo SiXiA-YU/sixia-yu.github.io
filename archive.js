@@ -43,6 +43,9 @@
       if (view === active) view.link.setAttribute('aria-current', 'true');
       else view.link.removeAttribute('aria-current');
     }
+    const searchLabel = active.section.id === 'preprints' ? 'Title, author or arXiv ID' : 'Title, author, journal or DOI';
+    query.placeholder = searchLabel;
+    query.setAttribute('aria-label', searchLabel);
     const years = new Set(active.entries.map(entry => entry.stamp));
     year.replaceChildren(new Option('All years', ''), ...Array.from(years, y => new Option(y, y)));
     query.value = '';
