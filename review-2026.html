@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sixia Yu’s 2026 research review covers Bell correlations, the Holevo bound, quantum measurements, quantum networks and the Yu–Lai–Oh conjecture.">
+  <title>2026 in review | Sixia Yu</title>
+  <link rel="stylesheet" href="site.css?v=arxiv2">
+  <link rel="stylesheet" href="review.css">
+  <script defer src="bell.js"></script>
+  <script src="theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="./" aria-label="Quest for Quantum Reality, Sixia Yu home"><span>QR /</span> SIXIA YU</a>
+      <div class="nav-links">
+        <a href="./#research">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="about.html">About</a>
+      </div>
+      <button id="theme" type="button" aria-label="Dark theme" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
+    </nav>
+    <div class="review-intro">
+      <h1>2026 in review</h1>
+      <p>How strongly can the outcomes of two distant measurements be correlated? When can a simple measurement reach the limit of quantum precision? These questions guided my research in 2026.</p>
+      <a href="#papers">8 journal articles and 5 preprints <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main" class="review">
+    <nav class="contents" aria-label="In this review">
+      <strong>In this review</strong>
+      <a href="#correlations">Bell correlations</a>
+      <a href="#precision">Quantum precision</a>
+      <a href="#measurement">Measurement errors</a>
+      <a href="#entanglement">Entanglement</a>
+      <a href="#information">Information and computation</a>
+      <a href="#hamming">The Yu–Lai–Oh conjecture</a>
+      <a href="#papers">Papers from 2026</a>
+    </nav>
+    <div class="review-text">
+      <section id="correlations">
+        <h2>Where do quantum correlations end?</h2>
+        <p>Imagine two distant observers. Each chooses one of two measurements and records a yes or a no. After many trials, they compare notes. Could a quantum state have produced the pattern they see?</p>
+        <p>In an <a href="https://arxiv.org/abs/2610.34364">October preprint</a>, Liang-Liang Sun, Jie Wang and I gave an exact test for this minimal Bell experiment. A pattern is quantum precisely when it can be written as a mixture of a classical correlation and a single extreme quantum correlation. An extreme correlation cannot itself be split into a mixture of distinct quantum correlations.</p>
+        <p>My December preprint, <a href="https://arxiv.org/abs/2612.03447"><i>Caging Quantum Nonlocality with Local Uncertainty</i></a>, asks why the boundary has that particular shape. I model each observer’s system as a Heisenberg bit governed by a local uncertainty rule. Through steering, the choice of measurement on one side can prepare different ensembles on the other. No-signaling requires that the average statistics there stay the same. Together these conditions recover the full quantum set for this experiment.</p>
+        <figure id="bell-slice" aria-labelledby="fig-heading">
+          <figcaption>
+            <h3 id="fig-heading">A slice through the Bell correlations</h3>
+            <p>Along the diagonal, correlations grow stronger. The orange point marks the selected value. The diamond, disk and square show the limits imposed by locality, quantum theory and no-signaling.</p>
+          </figcaption>
+          <div class="diagram">
+            <svg class="slice" viewBox="0 0 412 288" role="img" aria-labelledby="slice-title slice-description">
+            <title id="slice-title">A two-dimensional slice of Bell correlations</title>
+            <desc id="slice-description">A local diamond inside a quantum disk inside the no-signaling square. The diagonal reaches the quantum boundary at a CHSH value of two times the square root of two.</desc>
+            <rect x="24" y="24" width="240" height="240" class="ns-area"/>
+            <circle cx="144" cy="144" r="120" class="q-area"/>
+            <path d="M24 144 144 24 264 144 144 264Z" class="l-area"/>
+            <g class="axes" fill="none">
+              <path d="M14 144H274 M144 14V274"/>
+              <path d="M84 140v8 M204 140v8 M140 84h8 M140 204h8"/>
+            </g>
+            <g class="variables" text-anchor="middle">
+              <text x="282" y="149">x</text>
+              <text x="131" y="15">y</text>
+            </g>
+            <g class="leaders">
+              <path d="M254 45h33 M245 112h42 M181 198h106"/>
+              <circle cx="254" cy="45" r="2.4"/><circle cx="245" cy="112" r="2.4"/><circle cx="181" cy="198" r="2.4"/>
+            </g>
+            <g class="region-label">
+              <text x="295" y="50">No-signaling</text>
+              <text x="295" y="117">Quantum</text>
+              <text x="295" y="203">Local</text>
+            </g>
+            <path class="diagonal" d="M144 144 264 24"/>
+            <path class="trace" d="M144 144 228.853 59.147"/>
+            <g class="markers">
+              <circle cx="144" cy="144" r="3.5"/><circle cx="204" cy="84" r="4"/>
+              <circle cx="228.853" cy="59.147" r="4"/><circle cx="264" cy="24" r="4"/>
+            </g>
+            <circle class="cursor" cx="228.853" cy="59.147" r="7.5"/>
+          </svg>
+            <div class="plot-controls">
+              <div class="readout">
+                <span>CHSH value</span>
+                <output id="score" for="strength">2√2 ≈ 2.828</output>
+              </div>
+              <p id="interpretation" aria-live="polite">This is the largest CHSH value quantum theory allows.</p>
+              <div class="interactive" hidden>
+                <label for="strength">Move along the diagonal</label>
+                <input id="strength" type="range" min="0" max="4000" value="2828" step="1" aria-describedby="interpretation">
+                <div class="presets">
+                  <button type="button" data-score="2000">Local limit</button>
+                  <button type="button" data-score="2828">Quantum limit</button>
+                  <button type="button" data-score="4000">PR box</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <details>
+            <summary>How to read the diagram</summary>
+            <p>Label each outcome +1 or −1. Let <i>E</i><sub>ij</sub> be the average product of the outcomes for settings <i>i</i> and <i>j</i>. Here each local outcome is equally likely and the four correlators obey <i>E</i><sub>00</sub> = <i>E</i><sub>01</sub> = <i>x</i> and <i>E</i><sub>10</sub> = −<i>E</i><sub>11</sub> = <i>y</i>.</p>
+            <p>On this slice, local models satisfy |<i>x</i>| + |<i>y</i>| ≤ 1. Quantum theory allows <i>x</i>² + <i>y</i>² ≤ 1. No-signaling alone allows each coordinate to range from −1 to 1. These shapes describe only the slice. The two preprints also cover biased outcomes.</p>
+            <p>The Clauser–Horne–Shimony–Holt (CHSH) expression is <i>E</i><sub>00</sub> + <i>E</i><sub>01</sub> + <i>E</i><sub>10</sub> − <i>E</i><sub>11</sub>. Along the highlighted diagonal, <i>x</i> = <i>y</i>, so it equals 4<i>x</i>. The local limit is 2 and the quantum limit is 2√2. The Popescu–Rohrlich (PR) box reaches 4.</p>
+          </details>
+        </figure>
+        <p>What changes if we know the devices are qubits and they share no public randomness? In <a href="https://doi.org/10.1103/85vr-bgys"><i>Physical Review Letters</i></a>, we used uncertainty relations to test whether the observed statistics fit this model. The extra information about the devices lets us certify entanglement even in some data that satisfy every Bell inequality.</p>
+      </section>
+      <section id="precision">
+        <h2>When is one copy at a time enough?</h2>
+        <p>To estimate several parameters of a quantum state, an experimenter can measure many copies together or measure them one by one. The Holevo Cramér–Rao bound gives the asymptotic precision limit for collective measurements. When can the simpler strategy attain it?</p>
+        <p>In a <a href="https://arxiv.org/abs/2612.24809">December preprint</a>, Chang Niu, Jia-Xuan Liu, Chunfeng Wu, Jingyun Fan and I derived an explicit form of the bound and characterized the full family of optimal observables. A single-copy measurement suffices exactly when one optimal set can be measured jointly, possibly by adding an auxiliary system. For pure-state models we also gave a way to construct an optimal measurement.</p>
+        <p>A different constraint arises when the parts of a single probe must be measured locally. In <a href="https://doi.org/10.1038/s41467-026-73507-0"><i>Nature Communications</i></a>, Jia-Xuan Liu, Hai-Long Shi, Chunfeng Wu and I used symmetries of graph states to design optimal local measurements. We identified families of probes that achieve Heisenberg scaling with these measurements.</p>
+      </section>
+      <section id="measurement">
+        <h2>Which state gives the largest error?</h2>
+        <p>Suppose one apparatus tries to measure two incompatible observables. The state that gives the largest error for one readout may give a small error for the other. How does the trade-off change if both errors must be evaluated on the same input?</p>
+        <p>In <a href="https://arxiv.org/abs/2612.17628">our first December preprint</a>, Jin Cai and I found that for any incompatible pair of sharp binary observables, the optimal trade-offs on a common input form a line segment. In a <a href="https://arxiv.org/abs/2612.37810">second preprint</a>, we studied triples with exactly two anticommuting pairs. In this case duplicating a qubit block can change the trade-offs on a common input even when the separate worst-case errors stay the same.</p>
+        <p>In <a href="https://doi.org/10.1103/q9c1-nnqj"><i>Physical Review Research</i></a>, we showed that uncertainty in a measurement’s outcomes bounds the intrinsic disturbance it can cause. This gives a way to estimate quantities such as purity and coherence from measurement statistics.</p>
+      </section>
+      <section id="entanglement">
+        <h2>How much entanglement do the data require?</h2>
+        <p>In <a href="https://doi.org/10.1038/s41534-026-01215-0"><i>npj Quantum Information</i></a>, we used the distance of observed correlations from the local set to bound the distance of a quantum state from separable states. This gives lower bounds on several measures of entanglement from Bell data alone.</p>
+        <p>Even partial knowledge of the apparatus can help. In <a href="https://doi.org/10.1103/msmm-46n3"><i>Physical Review A</i></a>, we showed how coarse calibration can rule out separable states in cases where the usual Bell test cannot.</p>
+        <p>We also asked which states a network can prepare using shared randomness and pairwise quantum resources. In <a href="https://doi.org/10.1038/s42005-025-02435-0"><i>Communications Physics</i></a>, we bounded how closely such networks can approximate graph states. For a triangle of three parties we also constructed protocols that give a lower bound on what the network can achieve.</p>
+      </section>
+      <section id="information">
+        <h2>How measurements can save resources</h2>
+        <p>In a quantum computation, a measurement can tell us whether to move to the next step or try again. Hefeng Wang, Hua Xiang and I showed how <a href="https://doi.org/10.1103/n2h3-x2wq">measuring one auxiliary qubit along the way</a> can reduce both the number of qubits and the number of unitary operations compared with deferring those measurements to the end of the circuit.</p>
+        <p>In a separate study, Weizhe Gao and I used entanglement to derive <a href="https://doi.org/10.1103/ks9d-73dp">an upper bound on accessible information</a>. It can sharpen the Holevo bound for some ensembles. Applying it to information about which path a particle took gave a stronger relation between path knowledge and interference.</p>
+      </section>
+      <section id="hamming">
+        <h2>A conjecture from 2010</h2>
+        <p>How much quantum information can a code store while still correcting a prescribed number of errors? In <a href="https://arxiv.org/abs/1005.4758">our 2010 preprint</a>, C. H. Lai, C. H. Oh and I combined the quantum Hamming and Singleton bounds. We conjectured that the strengthened bounds would also hold for impure codes, in which distinct errors can act identically on the encoded states.</p>
+        <p>Sixteen years later, Valery Grishin and Aryeh Lev Zabokritskiy (Yohananov) <a href="https://arxiv.org/abs/2610.30088">reported a proof in an October preprint</a>. Their claim covers exact quantum codes of dimension greater than one and distance at least three, including impure and nonadditive codes.</p>
+      </section>
+      <section id="papers">
+        <h2>Papers from 2026</h2>
+        <p>The list follows the journal volume year. The <i>Communications Physics</i> article appeared online on 12 December 2025. The five preprints below were first posted in 2026 and have no identified journal version.</p>
+        <details id="articles-2026">
+          <summary>Journal articles (8)</summary>
+          <ol class="review-bib">
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1103/n2h3-x2wq">Saving resources through repeat-until-success positive-operator-valued-measure measurements in quantum computation</a>
+              <p class="citation"><span>Hefeng Wang, Sixia Yu and Hua Xiang</span> <cite>Physical Review A</cite> <b>114</b>, 032408 (2026) <span class="eprint">· <a href="https://arxiv.org/abs/2609.08168">arXiv:2609.08168</a></span></p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1103/ks9d-73dp">Alternative upper bound for accessible information and wave-particle duality</a>
+              <p class="citation"><span>Weizhe Gao and Sixia Yu</span> <cite>Physical Review A</cite> <b>114</b>, 012466 (2026)</p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1038/s41467-026-73507-0">Quantum estimation with state symmetry-induced optimal measurements</a>
+              <p class="citation"><span>Jia-Xuan Liu, Hai-Long Shi, Chunfeng Wu and Sixia Yu</span> <cite>Nature Communications</cite> <b>17</b>, 7898 (2026) <span class="eprint">· <a href="https://arxiv.org/abs/2508.07150">arXiv:2508.07150</a></span></p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1103/85vr-bgys">Harnessing Nonconvex Quantum Correlations of Independent Qubits</a>
+              <p class="citation"><span>Liang-Liang Sun, Xiang Zhou, Chengjie Zhang, Zizhu Wang, Yong-Shun Song and Sixia Yu</span> <cite>Physical Review Letters</cite> <b>136</b>, 160202 (2026) <span class="eprint">· <a href="https://arxiv.org/abs/2510.12022">arXiv:2510.12022</a></span></p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1038/s41534-026-01215-0">Lower-bounding entanglement in a general Bell scenario</a>
+              <p class="citation"><span>Liang-Liang Sun, Xiang Zhou, Zhen-Peng Xu and Sixia Yu</span> <cite>npj Quantum Information</cite> <b>12</b>, 128 (2026) <span class="eprint">· <a href="https://arxiv.org/abs/2312.02588">arXiv:2312.02588</a></span></p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1103/q9c1-nnqj">Uncertainty-disturbance relations and applications</a>
+              <p class="citation"><span>Liang-Liang Sun, Kishor Bharti, Xiang Zhou, Leong-Chuan Kwek, Jingyun Fan and Sixia Yu</span> <cite>Physical Review Research</cite> <b>8</b>, 013287 (2026) <span class="eprint">· <a href="https://arxiv.org/abs/2202.07251">arXiv:2202.07251</a></span></p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1103/msmm-46n3">Entanglement detection beyond the local bound with coarsely calibrated measurements</a>
+              <p class="citation"><span>Liang-Liang Sun, Yong-Shun Song and Sixia Yu</span> <cite>Physical Review A</cite> <b>113</b>, L010405 (2026) <span class="eprint">· <a href="https://arxiv.org/abs/2508.03525">arXiv:2508.03525</a></span></p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://doi.org/10.1038/s42005-025-02435-0">Exploring the boundary of quantum network states from inside out</a>
+              <p class="citation"><span>Xiang Zhou, Zhen-Peng Xu, Liang-Liang Sun, Chunfeng Wu and Sixia Yu</span> <cite>Communications Physics</cite> <b>9</b>, 3 (2026) <span class="eprint">· <a href="https://arxiv.org/abs/2503.09480">arXiv:2503.09480</a></span></p>
+            </li>
+          </ol>
+        </details>
+        <details id="preprints-2026">
+          <summary>Preprints (5)</summary>
+          <ol class="review-bib">
+            <li>
+              <a class="paper-title" href="https://arxiv.org/abs/2612.37810">Squared errors in joint measurements of three sharp binary observables with exactly two anticommuting pairs</a>
+              <p class="citation"><span>Jin Cai and Sixia Yu</span>arXiv:2612.37810 · 22 Dec 2026</p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://arxiv.org/abs/2612.24809">Explicit Holevo Cramér-Rao bound and its single-copy attainability</a>
+              <p class="citation"><span>Chang Niu, Jia-Xuan Liu, Chunfeng Wu, Jingyun Fan and Sixia Yu</span>arXiv:2612.24809 · 15 Dec 2026</p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://arxiv.org/abs/2612.17628">Optimal Error Trade-offs for Jointly Measuring Sharp Binary Observables</a>
+              <p class="citation"><span>Jin Cai and Sixia Yu</span>arXiv:2612.17628 · 10 Dec 2026</p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://arxiv.org/abs/2612.03447">Caging Quantum Nonlocality with Local Uncertainty</a>
+              <p class="citation"><span>Sixia Yu</span>arXiv:2612.03447 · 2 Dec 2026</p>
+            </li>
+            <li>
+              <a class="paper-title" href="https://arxiv.org/abs/2610.34364">Exact Identification of Quantum Correlations in the Minimal Bell Scenario</a>
+              <p class="citation"><span>Liang-Liang Sun, Jie Wang and Sixia Yu</span>arXiv:2610.34364 · 25 Oct 2026</p>
+            </li>
+          </ol>
+        </details>
+        <div class="heading review-links">
+          <a href="publications.html">All publications <span aria-hidden="true">→</span></a>
+          <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span><a href="./">Quest for Quantum Reality</a> · Sixia Yu</span>
+    <a href="https://github.com/SiXiA-YU/sixia-yu.github.io">Website source</a>
+  </footer>
+</body>
+</html>
