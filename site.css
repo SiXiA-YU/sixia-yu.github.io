@@ -68,10 +68,10 @@ section, .intro { padding: 44px 0; border-bottom: 1px solid var(--line); }
 .links, .heading a { font-size: 16px; }
 .links { margin-top: 18px; }
 .papers { list-style: none; margin: 10px 0 0; padding: 0; }
-.papers li { display: grid; grid-template-columns: 78px 1fr; padding: 24px 0; }
+.papers li { display: grid; grid-template-columns: 122px 1fr; padding: 20px 0; }
 .papers li + li { border-top: 1px solid var(--line); }
 .papers li:last-child { padding-bottom: 0; }
-.papers time { color: var(--muted); font: 21px/1.45 Georgia, serif; }
+.papers time { color: var(--muted); font: 500 15px/2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .paper-title { font: 400 23px/1.32 Georgia, serif; text-decoration: none; }
 .paper-title:hover { text-decoration: underline; }
 .citation { color: var(--muted); font-size: 15px; margin-top: 5px; }
@@ -83,7 +83,7 @@ section, .intro { padding: 44px 0; border-bottom: 1px solid var(--line); }
 .inner ul { margin: 14px 0 0; padding-left: 1.15em; }
 .inner ul li + li { margin-top: 6px; }
 .inner .papers { margin: 0; }
-.sources { font-size: 15px; padding: 22px 0; margin-top: 32px; border-block: 1px solid var(--line); }
+.sources { font-size: 15px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 footer { padding: 28px 0; color: var(--muted); font-size: 14px; }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 671px) {
